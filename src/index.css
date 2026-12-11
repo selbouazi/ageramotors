@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+/* Tokens: estudio de noche, rojo de la marca (el del llavero) y acero. */
+@theme {
+  --font-sans: "Archivo Variable", system-ui, sans-serif;
+  --color-noche: #0e0f11;
+  --color-carbon: #16171a;
+  --color-grafito: #24262b;
+  --color-linea: #2e3036;
+  --color-niebla: #a3a8b0;
+  --color-hueso: #f2f1ee;
+  --color-agera: #e1251b;
+  --color-agera-oscuro: #b81d15;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; -webkit-text-size-adjust: 100%; touch-action: manipulation; -webkit-tap-highlight-color: rgb(225 37 27 / 0.2); color-scheme: dark; }
+body { @apply bg-noche text-hueso font-sans antialiased; font-stretch: 100%; }
+
+/* Titulares: anchos y apretados. */
+.titular { text-wrap-style: balance; font-stretch: 112%; font-weight: 760; letter-spacing: -0.035em; line-height: 0.95; }
+/* Logotipo: como el rótulo de la fachada, ancho y en cursiva. */
+.rotulo { font-stretch: 125%; font-weight: 850; font-style: italic; letter-spacing: -0.02em; line-height: 0.92; }
+
+:focus-visible { outline: 2px solid var(--color-agera); outline-offset: 3px; border-radius: 4px; }
+
+/* Grano de película sobre las fotos, para que convivan con el 3D. */
+.grano { position: relative; isolation: isolate; }
+.grano::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.12; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+@keyframes bajar { 0% { transform: translateY(-100%); } 100% { transform: translateY(200%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+
+/* Etiquetas de piezas del 3D: en móvil la explicación se abre al tocar. */
+.pieza.abierta .pieza-tip { display: block; }
+
+/* Páginas legales: texto largo y legible. */
+.legal h2 { margin-top: 2.5rem; font-size: 1.25rem; font-weight: 700; color: var(--color-hueso); }
+.legal p, .legal li, .legal td, .legal th { color: var(--color-niebla); line-height: 1.7; }
+.legal p, .legal ul, .legal table { margin-top: 0.85rem; }
+.legal ul { list-style: disc; padding-left: 1.25rem; }
+.legal li + li { margin-top: 0.35rem; }
+.legal table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.legal th { color: var(--color-hueso); text-align: left; font-weight: 600; }
+.legal th, .legal td { border-bottom: 1px solid var(--color-linea); padding: 0.6rem 0.75rem 0.6rem 0; vertical-align: top; }
