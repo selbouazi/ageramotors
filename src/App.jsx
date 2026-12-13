@@ -40,13 +40,20 @@ function Header() {
     ['Opiniones', '#opiniones'],
     ['Horario', '#visita'],
   ]
+  // Sobre el recorrido 3D la cabecera es transparente; en las secciones lleva fondo para no pisar el contenido.
+  const [solid, setSolid] = useState(false)
+  useEffect(() => onTour((_, active) => setSolid(!active)), [])
   return (
-    <header className="fixed inset-x-0 top-0 z-30 bg-gradient-to-b from-noche/80 to-transparent">
+    <header
+      className={`fixed inset-x-0 top-0 z-30 transition-[background-color,border-color,backdrop-filter] duration-300 ${
+        solid ? 'border-b border-linea bg-noche/85 backdrop-blur-md' : 'border-b border-transparent bg-gradient-to-b from-noche/80 to-transparent'
+      }`}
+    >
       <a href="#taller" className="fixed top-3 left-3 z-50 -translate-y-24 rounded-lg bg-agera px-4 py-2 font-semibold text-white focus:translate-y-0">
         Saltar el recorrido 3D
       </a>
       <div className="mx-auto flex max-w-[1600px] items-center justify-between gap-4 px-5 pt-[max(1rem,env(safe-area-inset-top))] pb-4 md:px-10">
-        <a href="#top" onClick={() => window.scrollTo({ top: 0 })} className="py-1.5" aria-label="Agera Motors, ir al inicio">
+        <a href="#top" onClick={() => window.scrollTo({ top: 0 })} className="py-1.5" aria-label="Ageramotors, ir al inicio">
           <img src="/logo-horizontal.webp" alt="" width="600" height="108" className="h-7 w-auto md:h-9" />
         </a>
         <nav aria-label="Principal" className="hidden items-center gap-1 lg:flex">

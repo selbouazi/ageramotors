@@ -25,7 +25,7 @@ function AvisoLegal() {
           Titular: <Titular />
         </li>
         <li>
-          Nombre comercial: {business.fullName}
+          Nombre comercial: {business.name}
         </li>
         <li>
           NIF: <Nif />
@@ -169,7 +169,7 @@ export function LegalPage({ page }) {
     <>
       <header className="border-b border-linea">
         <div className="mx-auto flex max-w-3xl items-center justify-between px-6 py-5">
-          <a href="/" aria-label="Ageramotors Mecànica, ir al inicio">
+          <a href="/" aria-label="Ageramotors, ir al inicio">
             <img src="/logo-horizontal.webp" alt="" width="600" height="108" className="h-8 w-auto" />
           </a>
           <a href="/" className="text-sm font-medium text-hueso/80 hover:text-hueso">

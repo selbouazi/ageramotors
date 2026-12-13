@@ -30,13 +30,15 @@ function horarioResumido() {
 function Col({ title, children }) {
   return (
     <div>
-      <h2 className="text-xs font-semibold tracking-[0.14em] text-hueso uppercase">{title}</h2>
+      <p className="text-xs font-semibold tracking-[0.14em] text-hueso uppercase">{title}</p>
       <div className="mt-4 text-sm leading-relaxed">{children}</div>
     </div>
   )
 }
 
-const link = 'transition-colors hover:text-hueso'
+// Enlaces del pie con al menos 44 px de alto para el dedo.
+const link = 'inline-flex min-h-11 items-center transition-colors hover:text-hueso'
+const linkInline = 'transition-colors hover:text-hueso'
 
 export function Footer() {
   const year = new Date().getFullYear()
@@ -45,7 +47,7 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-6 pt-16 pb-10 md:px-10">
         <div className="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-[1.3fr_1.2fr_1fr_1.1fr_0.9fr]">
           <div className="sm:col-span-2 lg:col-span-1">
-            <a href="/" aria-label="Ageramotors Mecànica, ir al inicio" className="inline-block">
+            <a href="/" aria-label="Ageramotors, ir al inicio" className="inline-block">
               <img src="/logo-apilado.webp" alt="" width="480" height="226" loading="lazy" className="h-24 w-auto" />
             </a>
             <p className="mt-5 max-w-xs text-sm leading-relaxed">
@@ -60,18 +62,18 @@ export function Footer() {
           </div>
 
           <Col title="Contacto">
-            <ul className="space-y-3">
+            <ul className="space-y-1">
               <li className="flex gap-2.5">
-                <PinIcon className="mt-0.5 size-4 shrink-0 text-agera" />
-                <a href={business.directionsUrl} target="_blank" rel="noreferrer" className={link}>
+                <PinIcon className="mt-3 size-4 shrink-0 text-agera" />
+                <a href={business.directionsUrl} target="_blank" rel="noreferrer" className={`${linkInline} block py-2.5`}>
                   {business.address}
                   <br />
                   {business.city}
                 </a>
               </li>
               <li className="flex gap-2.5">
-                <PhoneIcon className="mt-0.5 size-4 shrink-0 text-agera" />
-                <span>
+                <PhoneIcon className="mt-3.5 size-4 shrink-0 text-agera" />
+                <span className="flex flex-wrap items-center gap-x-1.5">
                   <a href={business.phoneHref} className={link}>
                     {business.phone}
                   </a>{' '}
@@ -82,13 +84,13 @@ export function Footer() {
                 </span>
               </li>
               <li className="flex gap-2.5">
-                <WhatsAppIcon className="mt-0.5 size-4 shrink-0 text-agera" />
+                <WhatsAppIcon className="mt-3.5 size-4 shrink-0 text-agera" />
                 <a href={business.whatsappHref} target="_blank" rel="noreferrer" className={link}>
                   WhatsApp
                 </a>
               </li>
               <li className="flex gap-2.5">
-                <MailIcon className="mt-0.5 size-4 shrink-0 text-agera" />
+                <MailIcon className="mt-3.5 size-4 shrink-0 text-agera" />
                 <a href={`mailto:${business.email}`} className={`${link} break-all`}>
                   {business.email}
                 </a>
@@ -115,7 +117,7 @@ export function Footer() {
               </ul>
             </Col>
             <Col title="La web">
-              <ul className="space-y-2">
+              <ul>
                 {ENLACES.map(([t, h]) => (
                   <li key={h}>
                     <a href={h} className={link}>
@@ -130,11 +132,11 @@ export function Footer() {
         <div className="mt-14 flex flex-col gap-6 border-t border-linea pt-8 text-xs leading-relaxed lg:flex-row lg:items-start lg:justify-between">
           <div className="space-y-3">
             <p>
-              © {year} {business.fullName}
+              © {year} {business.name}
               {legal.titular ? ` · ${legal.titular}` : ''}
               {legal.nif ? ` · NIF ${legal.nif}` : ''}
             </p>
-            <ul className="flex flex-wrap gap-x-5 gap-y-2">
+            <ul className="flex flex-wrap gap-x-5">
               {LEGALES.map(([t, h]) => (
                 <li key={h}>
                   <a href={h} className={`${link} underline-offset-2 hover:underline`}>
@@ -149,7 +151,7 @@ export function Footer() {
               </li>
             </ul>
           </div>
-          <p className="max-w-md lg:text-right">
+          <p className="max-w-md leading-[2.75] lg:text-right">
             Modelo 3D:{' '}
             <a
               className="underline underline-offset-2 hover:text-hueso"

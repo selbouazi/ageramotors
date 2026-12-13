@@ -1,7 +1,8 @@
 // Datos reales del negocio: ficha de Google Maps y rótulo de la fachada (dic. 2026).
 export const business = {
-  name: 'Agera Motors',
-  fullName: 'Ageramotors Mecànica Motos',
+  // Marca única en toda la web: «Ageramotors», como en el logo.
+  name: 'Ageramotors',
+  fullName: 'Ageramotors Mecànica Motos', // nombre de la ficha de Google, solo como referencia
   phone: '633 08 82 62',
   phoneHref: 'tel:+34633088262',
   landline: '877 66 62 26',

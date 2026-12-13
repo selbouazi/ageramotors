@@ -55,13 +55,16 @@ function Intro() {
         Reparación, venta y accesorios en el Carrer de l'Anoia. Llama o escribe y te damos día y hora.
       </p>
       <CallButtons className="mt-8" />
-      <div className="mt-10 flex flex-wrap gap-x-8 gap-y-3 border-t border-white/10 pt-5 text-sm">
+      <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-1 border-t border-white/10 pt-3 text-sm">
         <p className="flex items-center gap-2 text-hueso/85">
           <span className={`size-2 rounded-full ${status.open ? 'bg-emerald-400' : 'bg-agera'}`} aria-hidden="true" />
           {status.label}
         </p>
-        <a href={business.mapsUrl} target="_blank" rel="noreferrer" className="text-hueso/85 underline-offset-4 hover:text-hueso hover:underline">
+        <a href={business.mapsUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-1 text-hueso/85 underline-offset-4 hover:text-hueso hover:underline">
           <span className="font-semibold text-hueso">{business.rating}</span> de 5 en {business.reviewCount} reseñas de Google
+        </a>
+        <a href="#taller" className="ml-auto inline-flex min-h-11 items-center gap-1.5 font-semibold text-hueso underline decoration-agera decoration-2 underline-offset-[6px] hover:decoration-hueso">
+          Saltar el recorrido <span aria-hidden="true">↓</span>
         </a>
       </div>
     </div>
@@ -77,7 +80,7 @@ function Panel({ scene, index }) {
       {index === DIAG && <ScanHud />}
       <a
         href={business.phoneHref}
-        className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-hueso underline decoration-agera decoration-2 underline-offset-[6px] hover:decoration-hueso"
+        className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-hueso underline decoration-agera decoration-2 underline-offset-[6px] hover:decoration-hueso"
       >
         <PhoneIcon className="size-4 text-agera" /> Pregunta por este servicio
       </a>

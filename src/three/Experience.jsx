@@ -155,7 +155,7 @@ export default function Experience({ reducedMotion, onReady, frameloop = 'always
         frameloop={frameloop}
         style={{ touchAction: 'pan-y' }}
         dpr={dpr}
-        shadows
+        shadows="percentage"
         gl={{ antialias: false, powerPreference: 'high-performance', stencil: false }}
         camera={{ position: [3, 1.3, 3.4], fov: 28, near: 0.05, far: 60 }}
         onCreated={({ gl, scene }) => {

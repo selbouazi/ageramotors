@@ -26,11 +26,7 @@ export function CookieBanner() {
       </h2>
       <p id="cookies-texto" className="mt-1.5 leading-relaxed text-niebla">
         Esta web no usa cookies propias ni de analítica. Solo el mapa de Google instala cookies de Google, y únicamente lo cargamos si
-        aceptas. Más información en la{' '}
-        <a href="/cookies.html" className="text-hueso underline underline-offset-2">
-          política de cookies
-        </a>
-        .
+        aceptas.
       </p>
       <div className="mt-4 flex flex-wrap gap-2.5">
         <button
@@ -47,6 +43,9 @@ export function CookieBanner() {
         >
           Rechazar
         </button>
+        <a href="/cookies.html" className="inline-flex min-h-11 items-center px-2 font-medium text-hueso underline underline-offset-4">
+          Más información
+        </a>
       </div>
     </div>
   )

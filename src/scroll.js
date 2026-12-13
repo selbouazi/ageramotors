@@ -48,6 +48,8 @@ export function createTour(track, count) {
     end: 'bottom bottom',
     onUpdate: (self) => {
       tour.progress = self.progress
+      // También aquí: un salto directo al final no pasa por onToggle.
+      tour.active = self.isActive || self.progress < 1
       listeners.forEach((fn) => fn(self.progress, tour.active))
     },
     onToggle: (self) => {

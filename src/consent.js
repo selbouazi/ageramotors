@@ -1,5 +1,5 @@
 // Consentimiento de cookies. La web no usa cookies propias; lo único que las instala es
-// el mapa de Google, que solo se carga si se acepta. La decisión se guarda en localStorage
+// el mapa de Google, que solo se carga si se pide verlo («Ver el mapa aquí»). La decisión se guarda en localStorage
 // (almacenamiento técnico, exento de consentimiento).
 const KEY = 'agera-cookies'
 const listeners = new Set()
@@ -29,7 +29,9 @@ export const consent = {
     open = true
     listeners.forEach((fn) => fn())
   },
-  isOpen: () => open || read() === null,
+  // El aviso no sale solo al entrar: no hay cookies hasta que alguien pide ver el mapa,
+  // y ahí mismo se le explica. Solo se abre desde «Configurar cookies».
+  isOpen: () => open,
   subscribe(fn) {
     listeners.add(fn)
     return () => listeners.delete(fn)
