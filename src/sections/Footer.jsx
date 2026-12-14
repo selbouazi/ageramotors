@@ -5,7 +5,6 @@ import { MailIcon, PhoneIcon, PinIcon, WhatsAppIcon } from '../ui/icons'
 const SERVICIOS = ['Mantenimiento y puesta a punto', 'Cambio de neumáticos', 'Frenos', 'Transmisión y embrague', 'Electricidad y arranque', 'Diagnosis y presupuesto']
 const ENLACES = [
   ['El taller', '/#taller'],
-  ['Pruébala en tu color', '/#color'],
   ['Opiniones', '/#opiniones'],
   ['Horario y cómo llegar', '/#visita'],
 ]

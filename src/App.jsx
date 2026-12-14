@@ -3,7 +3,7 @@ import { business } from './data'
 import { scenes } from './scenes'
 import { createTour, goToScene, installStepper, onTour } from './scroll'
 import { Footer } from './sections/Footer'
-import { Configura, Opiniones, Taller, Visita } from './sections/Sections'
+import { Opiniones, Taller, Visita } from './sections/Sections'
 import { CookieBanner } from './ui/Cookies'
 import { PhoneIcon } from './ui/icons'
 import { TourOverlay } from './ui/Tour'
@@ -151,7 +151,6 @@ export default function App() {
         <div ref={track} style={{ height: `${scenes.length * SCREENS_PER_SCENE * 100}vh` }} />
         <div className="relative z-20 bg-noche">
           <Taller />
-          <Configura />
           <Opiniones />
           <Visita />
         </div>

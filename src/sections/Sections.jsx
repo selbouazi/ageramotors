@@ -1,4 +1,3 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { business, hours, reviews } from '../data'
 import { useOpenStatus } from '../useOpenStatus'
 import { CallButtons, Stars } from '../ui/Tour'
@@ -43,8 +42,7 @@ export function Taller() {
             Venta, reparación y accesorios
           </h2>
           <p className="mt-5 max-w-lg text-lg leading-relaxed text-hueso/80">
-            Lo pone el rótulo de la fachada y es lo que hay dentro: motos a la venta en la exposición, neumáticos en la pared y el mostrador al
-            fondo.
+            Todo lo que necesita tu moto en un mismo sitio: la reparamos, te vendemos otra o le ponemos lo que le falta.
           </p>
         </div>
       </div>
@@ -55,7 +53,7 @@ export function Taller() {
             Trabajamos con motos, scooters y quads. Si no sabes si lo tuyo tiene arreglo, tráelo y lo miramos.
           </p>
           <p className="mt-6 leading-relaxed text-niebla">
-            Lo reconocerás por la persiana: el puño que sujeta la llave inglesa. Carrer de l'Anoia, 50, El Vendrell.
+            Estamos en el Carrer de l'Anoia, 50, en El Vendrell. Llama antes y te decimos cuándo puedes traerla.
           </p>
           <CallButtons className="mt-8" />
         </div>
@@ -93,101 +91,6 @@ export function Taller() {
               className="aspect-[4/3] object-[50%_70%]"
             />
           </figure>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-const Configurador = lazy(() => import('../three/Configurador'))
-
-const PINTURAS = [
-  ['Rojo Agera', '#b30f0b'],
-  ['Negro', '#141416'],
-  ['Gris', '#5d636c'],
-  ['Azul', '#1c4aa6'],
-  ['Blanco', '#e4e4e0'],
-]
-const LLANTAS = [
-  ['Negro', '#151515'],
-  ['Rojo', '#b30f0b'],
-  ['Bronce', '#9a7434'],
-  ['Plata', '#c3c7cc'],
-]
-
-function Swatches({ label, options, value, onChange }) {
-  return (
-    <fieldset>
-      <legend className="text-sm text-niebla">{label}</legend>
-      <div className="mt-3 flex flex-wrap gap-2.5">
-        {options.map(([name, hex]) => (
-          <button
-            key={name}
-            type="button"
-            aria-pressed={value === hex}
-            onClick={() => onChange(hex)}
-            className={`flex min-h-11 items-center gap-2 rounded-full border py-1.5 pr-4 pl-1.5 text-sm font-medium transition-colors ${
-              value === hex ? 'border-hueso bg-white/10 text-hueso' : 'border-white/15 text-niebla hover:border-white/40 hover:text-hueso'
-            }`}
-          >
-            <span className="size-7 rounded-full border border-white/20" style={{ background: hex }} aria-hidden="true" />
-            {name}
-          </button>
-        ))}
-      </div>
-    </fieldset>
-  )
-}
-
-/** Juego de color: la misma moto del recorrido, girando, con depósito y llantas a elegir. */
-export function Configura() {
-  const [paint, setPaint] = useState(PINTURAS[0][1])
-  const [wheels, setWheels] = useState(LLANTAS[0][1])
-  const [near, setNear] = useState(false)
-  const [visible, setVisible] = useState(false)
-  const [webgl] = useState(() => {
-    try {
-      return !!document.createElement('canvas').getContext('webgl2')
-    } catch {
-      return false
-    }
-  })
-  const box = useRef(null)
-  useEffect(() => {
-    const io = new IntersectionObserver(
-      ([e]) => {
-        setVisible(e.isIntersecting)
-        if (e.isIntersecting) setNear(true)
-      },
-      { rootMargin: '300px 0px' },
-    )
-    io.observe(box.current)
-    return () => io.disconnect()
-  }, [])
-  if (!webgl) return null
-  return (
-    <section id="color" aria-labelledby="color-titulo" className="border-t border-linea">
-      <div className="mx-auto grid max-w-7xl items-center gap-10 px-6 py-24 md:px-10 md:py-28 lg:grid-cols-12">
-        <div className="lg:col-span-4">
-          <span className="mb-5 block h-[2px] w-10 bg-agera" aria-hidden="true" />
-          <h2 id="color-titulo" className="titular text-[clamp(2.4rem,4.6vw,4rem)]">
-            Pruébala en tu color
-          </h2>
-          <p className="mt-5 text-lg leading-relaxed text-niebla">
-            Un juego para ver cómo quedaría con otro depósito y otras llantas. Para motos a la venta y accesorios, pregúntanos.
-          </p>
-          <div className="mt-8 space-y-6">
-            <Swatches label="Depósito y carenados" options={PINTURAS} value={paint} onChange={setPaint} />
-            <Swatches label="Llantas" options={LLANTAS} value={wheels} onChange={setWheels} />
-          </div>
-        </div>
-        <div ref={box} className="relative aspect-[4/3] overflow-hidden rounded-lg border border-linea bg-carbon lg:col-span-8" aria-hidden="true">
-          {near && (
-            <Suspense fallback={null}>
-              <Configurador paint={paint} wheels={wheels} running={visible} />
-            </Suspense>
-          )}
-          <p className="pointer-events-none absolute bottom-4 left-5 text-xs text-niebla">Arrastra para girarla</p>
         </div>
       </div>
     </section>

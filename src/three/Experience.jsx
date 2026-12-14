@@ -111,11 +111,11 @@ function CameraRig({ reducedMotion, lights }) {
     // En vertical la cámara se aleja más: la niebla se aleja con ella.
     scene.fog.near = 4.5 * zoom
     scene.fog.far = 11 * zoom
-    scene.environmentIntensity = 0.85 * (1 - dark * 0.88)
+    scene.environmentIntensity = 1.2 * (1 - dark * 0.9)
     // En la portada la luz principal «respira» muy despacio.
     const breath = reducedMotion ? 0 : Math.sin(state.clock.elapsedTime * 1.1) * 0.08 * level(0, p, scenes.length)
-    if (lights.key.current) lights.key.current.intensity = 60 * (1 + breath) * (1 - dark * 0.92) * (1 - level(DIAG, p, scenes.length) * 0.35)
-    if (lights.rim.current) lights.rim.current.intensity = 2.2 * (1 - dark * 0.5)
+    if (lights.key.current) lights.key.current.intensity = 85 * (1 + breath) * (1 - dark * 0.92) * (1 - level(DIAG, p, scenes.length) * 0.35)
+    if (lights.rim.current) lights.rim.current.intensity = 2.6 * (1 - dark * 0.5)
   })
   return null
 }
@@ -160,6 +160,8 @@ export default function Experience({ reducedMotion, onReady, frameloop = 'always
         camera={{ position: [3, 1.3, 3.4], fov: 28, near: 0.05, far: 60 }}
         onCreated={({ gl, scene }) => {
           gl.localClippingEnabled = true
+          // Un punto más de exposición: el estudio sigue oscuro, pero la moto se lee mejor.
+          gl.toneMappingExposure = 1.35
           scene.background = BG_COLOR.clone()
           scene.fog = new THREE.Fog(BG_COLOR.clone(), 4.5, 11)
         }}
@@ -180,7 +182,7 @@ export default function Experience({ reducedMotion, onReady, frameloop = 'always
           position={[1.2, 5.5, 2.2]}
           angle={0.5}
           penumbra={1}
-          intensity={60}
+          intensity={85}
           decay={2}
           castShadow
           shadow-mapSize={[2048, 2048]}
@@ -188,7 +190,7 @@ export default function Experience({ reducedMotion, onReady, frameloop = 'always
           color="#fff6ec"
         />
         {/* Contraluz rojo que dibuja el contorno de la moto. */}
-        <directionalLight ref={rim} position={[-3.5, 2.6, -3.5]} intensity={2.2} color="#ff3a28" />
+        <directionalLight ref={rim} position={[-3.5, 2.6, -3.5]} intensity={2.6} color="#ff3a28" />
         <Suspense fallback={null}>
           <StudioEnvironment />
           <Moto reducedMotion={reducedMotion} />
@@ -201,14 +203,14 @@ export default function Experience({ reducedMotion, onReady, frameloop = 'always
           <EffectComposer multisampling={4} enableNormalPass={false}>
             <N8AO aoRadius={0.35} intensity={2.2} distanceFalloff={0.6} quality="medium" halfRes />
             <Bloom mipmapBlur luminanceThreshold={1} luminanceSmoothing={0.15} intensity={1.1} />
-            <Vignette offset={0.3} darkness={0.65} />
+            <Vignette offset={0.35} darkness={0.45} />
             <ToneMapping mode={ToneMappingMode.AGX} />
             <Noise premultiply blendFunction={BlendFunction.SOFT_LIGHT} opacity={0.35} />
           </EffectComposer>
         ) : (
           <EffectComposer multisampling={0} enableNormalPass={false}>
             <Bloom mipmapBlur luminanceThreshold={1} luminanceSmoothing={0.15} intensity={0.7} />
-            <Vignette offset={0.3} darkness={0.65} />
+            <Vignette offset={0.35} darkness={0.45} />
             <ToneMapping mode={ToneMappingMode.AGX} />
           </EffectComposer>
         )}

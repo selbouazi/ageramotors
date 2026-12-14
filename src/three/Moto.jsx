@@ -5,8 +5,10 @@ import * as THREE from 'three'
 import { diagSweep, level, tour } from '../scroll'
 
 // Modelo: «Three Cylinder Naked Street Bike» de Jamie Hamel-Smith (Sketchfab, CC BY 4.0),
-// preparado con scripts/preparar-moto.mjs (piezas agrupadas y comprimido con meshopt).
+// preparado con scripts/preparar-moto.mjs (piezas agrupadas) y comprimido con Draco.
 export const MOTO_URL = '/modelos/moto.glb'
+// Geometría comprimida con Draco; el decodificador se sirve desde la propia web (public/draco).
+export const DRACO = '/draco/'
 const LENGTH = 2.1 // metros
 const GROUPS = ['motor', 'chasis', 'escape', 'basculante', 'deposito', 'colin', 'ruedaTrasera', 'direccion', 'ruedaDelantera']
 
@@ -46,7 +48,7 @@ const ORANGE = new THREE.Color('#ff9a2e')
 const tmpColor = new THREE.Color()
 
 export function Moto({ reducedMotion }) {
-  const { scene } = useGLTF(MOTO_URL, false, true)
+  const { scene } = useGLTF(MOTO_URL, DRACO, false)
   const container = useRef()
   const beam = useRef()
   const scanPlane = useRef()
@@ -56,7 +58,7 @@ export function Moto({ reducedMotion }) {
   const beamTarget = useMemo(() => new THREE.Object3D(), [])
 
   const rig = useMemo(() => {
-    // El recorrido mete el modelo en su propio grupo: se guarda la referencia para el configurador.
+    // El recorrido mete el modelo en su propio grupo: se guarda la referencia por si se vuelve a montar.
     const model = scene.userData.moto ?? scene.getObjectByName('moto') ?? scene
     scene.userData.moto = model
     const box = new THREE.Box3().setFromObject(model)
@@ -214,8 +216,8 @@ export function Moto({ reducedMotion }) {
     const scanDim = scanning ? Math.sin(sweep * Math.PI) * 0.6 : 0
     for (const [name, part] of Object.entries(g)) {
       let dim = scanDim
-      for (const [k, list] of Object.entries(FOCUS)) if (!list.includes(name)) dim += level(Number(k), p) * 0.8
-      dim = Math.min(0.85, dim)
+      for (const [k, list] of Object.entries(FOCUS)) if (!list.includes(name)) dim += level(Number(k), p) * 0.6
+      dim = Math.min(0.7, dim)
       for (const m of part.mats) {
         m.color.copy(m.userData.base).multiplyScalar(1 - dim)
         m.envMapIntensity = 1 - dim * 0.9
@@ -318,4 +320,4 @@ export function Moto({ reducedMotion }) {
   )
 }
 
-useGLTF.preload(MOTO_URL, false, true)
+useGLTF.preload(MOTO_URL, DRACO, false)

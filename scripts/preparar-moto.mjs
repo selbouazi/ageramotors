@@ -2,6 +2,10 @@
 // agrupa las ~600 piezas en conjuntos (para el despiece y para girar las ruedas),
 // junta la geometría por material (pocas llamadas de dibujo) y deja un material propio en los discos.
 // Uso: node scripts/preparar-moto.mjs modelos/three_cylinder_naked_street_bike.glb modelos/moto-agrupada.glb
+// Después:
+//   npx gltf-transform weld modelos/moto-agrupada.glb w.glb
+//   npx gltf-transform simplify w.glb s.glb --ratio 0.45 --error 0.0008
+//   npx gltf-transform draco s.glb public/modelos/moto.glb --quantize-position 12 --quantize-normal 8 --quantize-texcoord 10 --encode-speed 0
 import { NodeIO } from '@gltf-transform/core'
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions'
 import { joinPrimitives, transformPrimitive, prune, dedup } from '@gltf-transform/functions'
