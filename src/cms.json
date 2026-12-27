@@ -1,0 +1,103 @@
+{
+  "aviso": {
+    "activo": false,
+    "hasta": null,
+    "texto": null
+  },
+  "fotos": {
+    "alta": null,
+    "exposicion": null,
+    "fachada": null,
+    "principal": null
+  },
+  "horario": {
+    "cierres": [],
+    "domingo": {
+      "abre": null,
+      "abre2": null,
+      "cerrado": true,
+      "cierra": null,
+      "cierra2": null,
+      "partido": null
+    },
+    "jueves": {
+      "abre": "09:00",
+      "abre2": "15:00",
+      "cerrado": false,
+      "cierra": "13:00",
+      "cierra2": "19:00",
+      "partido": true
+    },
+    "lunes": {
+      "abre": "09:00",
+      "abre2": "15:00",
+      "cerrado": false,
+      "cierra": "13:00",
+      "cierra2": "19:00",
+      "partido": true
+    },
+    "martes": {
+      "abre": "09:00",
+      "abre2": "15:00",
+      "cerrado": false,
+      "cierra": "13:00",
+      "cierra2": "19:00",
+      "partido": true
+    },
+    "miercoles": {
+      "abre": "09:00",
+      "abre2": "15:00",
+      "cerrado": false,
+      "cierra": "13:00",
+      "cierra2": "19:00",
+      "partido": true
+    },
+    "sabado": {
+      "abre": null,
+      "abre2": null,
+      "cerrado": true,
+      "cierra": null,
+      "cierra2": null,
+      "partido": null
+    },
+    "viernes": {
+      "abre": "09:00",
+      "abre2": null,
+      "cerrado": false,
+      "cierra": "14:00",
+      "cierra2": null,
+      "partido": false
+    }
+  },
+  "motos": [],
+  "negocio": {
+    "email": "ageramotors77@gmail.com",
+    "fijo": "877 66 62 26",
+    "nif": null,
+    "registro": null,
+    "telefono": "633 08 82 62",
+    "titular": null,
+    "whatsapp": "633 08 82 62"
+  },
+  "opiniones": {
+    "destacadas": [
+      {
+        "autor": "Patry V.",
+        "fecha": "2026-10-10",
+        "texto": "Le he llevado mi quad pensando que lo tendría que vender por piezas y Jonathan me lo ha puesto en marcha en tiempo récord. El trato es increíble."
+      },
+      {
+        "autor": "Carles R.",
+        "fecha": "2026-10-10",
+        "texto": "Pedí cita, entregué la moto y la recogí a la hora que me dijo. Cumplió la entrega el mismo día y hasta hizo un arreglo que no le había pedido."
+      },
+      {
+        "autor": "Michael R.",
+        "fecha": "2026-08-10",
+        "texto": "Precios justos en comparación con la competencia, que te hace presupuestos sin revisar aún la moto."
+      }
+    ],
+    "media": 4.8,
+    "total": 184
+  }
+}

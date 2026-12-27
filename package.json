@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "node scripts/cms.mjs && vite build",
+    "panel": "npm --prefix studio run dev",
     "lint": "oxlint",
     "preview": "vite preview"
   },

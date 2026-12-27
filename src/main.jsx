@@ -4,9 +4,15 @@ import '@fontsource-variable/archivo/wdth.css'
 import '@fontsource-variable/archivo/wdth-italic.css'
 import './index.css'
 import App from './App.jsx'
+import { actualiza } from './data'
 
-createRoot(document.getElementById('root')).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-)
+const root = createRoot(document.getElementById('root'))
+const pinta = () =>
+  root.render(
+    <StrictMode>
+      <App />
+    </StrictMode>,
+  )
+// Primero con la copia guardada, sin esperar; si en el panel hay algo más nuevo, se repinta.
+pinta()
+actualiza().then((cambia) => cambia && pinta())

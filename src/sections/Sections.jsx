@@ -1,18 +1,22 @@
-import { business, hours, reviews } from '../data'
+import { business, fotoUrl, hace, hours, panel } from '../data'
+import { Cierres } from '../ui/Panel'
 import { useOpenStatus } from '../useOpenStatus'
 import { CallButtons, Stars } from '../ui/Tour'
 import { consent } from '../consent'
 import { useConsent } from '../ui/Cookies'
 import { MailIcon, PhoneIcon, PinIcon, WhatsAppIcon } from '../ui/icons'
 
-function Photo({ name, widths, sizes, alt, className = '', width, height }) {
-  const srcSet = widths.map((w) => `/fotos/${name}-${w}.webp ${w}w`).join(', ')
+/** Foto del taller: la del panel si han subido una; si no, la de siempre. */
+function Photo({ name, slot, slotAlt, widths, sizes, alt, className = '', width, height }) {
+  const nueva = panel.fotos[slot]?.url ? panel.fotos[slot] : null
+  const src = (w) => (nueva ? fotoUrl(nueva, w, Math.round((w * height) / width)) : `/fotos/${name}-${w}.webp`)
+  const srcSet = widths.map((w) => `${src(w)} ${w}w`).join(', ')
   return (
     <img
-      src={`/fotos/${name}-${widths[widths.length - 1]}.webp`}
+      src={src(widths[widths.length - 1])}
       srcSet={srcSet}
       sizes={sizes}
-      alt={alt}
+      alt={nueva ? slotAlt : alt}
       width={width}
       height={height}
       loading="lazy"
@@ -29,6 +33,8 @@ export function Taller() {
       <div className="grano relative h-[78svh] min-h-[520px] overflow-hidden">
         <Photo
           name="taller"
+          slot="principal"
+          slotAlt="Interior del taller"
           widths={[800, 1600]}
           sizes="100vw"
           width={1600}
@@ -60,6 +66,8 @@ export function Taller() {
         <figure className="grano overflow-hidden rounded-lg md:col-span-4">
           <Photo
             name="persiana"
+            slot="alta"
+            slotAlt="El taller"
             widths={[700, 1200]}
             sizes="(min-width: 768px) 33vw, 100vw"
             width={1200}
@@ -72,6 +80,8 @@ export function Taller() {
           <figure className="grano overflow-hidden rounded-lg">
             <Photo
               name="exposicion"
+              slot="exposicion"
+              slotAlt="Exposición del taller"
               widths={[700, 1284]}
               sizes="(min-width: 768px) 33vw, 100vw"
               width={1284}
@@ -83,6 +93,8 @@ export function Taller() {
           <figure className="grano overflow-hidden rounded-lg">
             <Photo
               name="fachada"
+              slot="fachada"
+              slotAlt="Fachada del taller"
               widths={[768]}
               sizes="(min-width: 768px) 33vw, 100vw"
               width={768}
@@ -98,7 +110,7 @@ export function Taller() {
 }
 
 export function Opiniones() {
-  const [first, ...rest] = reviews
+  const [first, ...rest] = panel.reviews
   return (
     <section id="opiniones" aria-labelledby="opiniones-titulo" className="border-y border-linea bg-carbon">
       <div className="mx-auto grid max-w-7xl gap-14 px-6 py-24 md:grid-cols-12 md:px-10 md:py-32">
@@ -124,17 +136,17 @@ export function Opiniones() {
         </div>
         <div className="md:col-span-8">
           <figure>
-            <blockquote className="text-[clamp(1.5rem,2.6vw,2.25rem)] leading-snug font-medium text-hueso">“{first.text}”</blockquote>
+            <blockquote className="text-[clamp(1.5rem,2.6vw,2.25rem)] leading-snug font-medium text-hueso">“{first.texto}”</blockquote>
             <figcaption className="mt-5 text-niebla">
-              <span className="font-semibold text-hueso">{first.author}</span>, en Google, {first.when}
+              <span className="font-semibold text-hueso">{first.autor}</span>, en Google, {hace(first.fecha)}
             </figcaption>
           </figure>
           <div className="mt-12 grid gap-10 border-t border-linea pt-10 sm:grid-cols-2">
             {rest.map((r) => (
-              <figure key={r.author}>
-                <blockquote className="text-lg leading-relaxed text-hueso/85">“{r.text}”</blockquote>
+              <figure key={r.autor + r.fecha}>
+                <blockquote className="text-lg leading-relaxed text-hueso/85">“{r.texto}”</blockquote>
                 <figcaption className="mt-4 text-sm text-niebla">
-                  <span className="font-semibold text-hueso">{r.author}</span>, en Google, {r.when}
+                  <span className="font-semibold text-hueso">{r.autor}</span>, en Google, {hace(r.fecha)}
                 </figcaption>
               </figure>
             ))}
@@ -176,6 +188,7 @@ export function Visita() {
                 })}
               </tbody>
             </table>
+            <Cierres />
           </div>
 
           <div className="lg:col-span-7">

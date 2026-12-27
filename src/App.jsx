@@ -6,6 +6,7 @@ import { Footer } from './sections/Footer'
 import { Opiniones, Taller, Visita } from './sections/Sections'
 import { CookieBanner } from './ui/Cookies'
 import { PhoneIcon } from './ui/icons'
+import { Aviso, EnVenta } from './ui/Panel'
 import { TourOverlay } from './ui/Tour'
 
 const Experience = lazy(() => import('./three/Experience'))
@@ -78,6 +79,7 @@ function Header() {
           <span className="sm:hidden">Llamar</span>
         </a>
       </div>
+      <Aviso />
     </header>
   )
 }
@@ -151,6 +153,7 @@ export default function App() {
         <div ref={track} style={{ height: `${scenes.length * SCREENS_PER_SCENE * 100}vh` }} />
         <div className="relative z-20 bg-noche">
           <Taller />
+          <EnVenta />
           <Opiniones />
           <Visita />
         </div>

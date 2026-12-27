@@ -25,3 +25,11 @@ Los datos del titular (nombre, NIF, alojamiento) se rellenan en `src/data.js`, e
 ## Créditos
 
 Modelo 3D: «Three Cylinder Naked Street Bike» de Jamie Hamel-Smith (Sketchfab), licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es). Adaptado y comprimido con `scripts/preparar-moto.mjs`.
+
+## Panel (Sanity)
+
+Horario, festivos, avisos, motos en venta, opiniones, fotos, teléfonos y datos legales se cambian en https://ageramotors.sanity.studio. La web lee lo publicado al abrirse; `src/cms.json` es la copia que usa si Sanity no responde, y `npm run build` la pone al día.
+
+- `npm run panel`: abre el panel en local (antes, `npm install` dentro de `studio/`).
+- `npm --prefix studio run deploy`: publica los cambios hechos en el panel (`studio/`).
+- Al cambiar de dominio: `npx sanity cors add https://dominio --no-credentials` dentro de `studio/`, además de `.env`.

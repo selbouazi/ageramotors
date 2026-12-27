@@ -102,6 +102,8 @@ function Privacidad() {
       <p>
         No cedemos tus datos a terceros salvo obligación legal. Si escribes por WhatsApp o por correo, esos servicios tratan los mensajes
         según sus propias políticas. El alojamiento de la web lo presta <Dato value={legal.hosting} label="proveedor de alojamiento" />.
+        El horario, los avisos y algunas fotos se cargan desde Sanity, el servicio con el que se actualiza la web, que recibe tu dirección IP
+        para poder enviarlos.
       </p>
       <h2>Tus derechos</h2>
       <p>
