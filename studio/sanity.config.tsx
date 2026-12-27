@@ -4,6 +4,9 @@ import { esESLocale } from '@sanity/locale-es-es'
 import proyecto from './proyecto.json'
 import { UNICOS, estructura } from './estructura'
 import { schemaTypes } from './esquemas'
+import { Marco } from './panel/Marco'
+
+const demo = !!process.env.SANITY_STUDIO_DEMO
 
 const FIJOS = new Set<string>(UNICOS)
 const ACCIONES = new Set(['publish', 'discardChanges', 'restore'])
@@ -23,7 +26,9 @@ export default defineConfig({
   name: 'ageramotors',
   title: 'Ageramotors',
   theme,
-  projectId: proyecto.projectId,
+  studio: { components: { layout: Marco } },
+  projectId: demo ? 'demo' : proyecto.projectId,
+  ...(demo && { apiHost: 'http://localhost:3334' }),
   dataset: proyecto.dataset,
   plugins: [structureTool({ title: 'Mi web', structure: estructura }), esESLocale()],
   releases: { enabled: false },

@@ -30,6 +30,8 @@ Modelo 3D: «Three Cylinder Naked Street Bike» de Jamie Hamel-Smith (Sketchfab)
 
 Horario, festivos, avisos, motos en venta, opiniones, fotos, teléfonos y datos legales se cambian en https://ageramotors.sanity.studio. La web lee lo publicado al abrirse; `src/cms.json` es la copia que usa si Sanity no responde, y `npm run build` la pone al día.
 
+- El panel es propio (`studio/panel/`), no los formularios de Sanity: esos quedan en «Modo técnico», solo para administradores. La vista previa es la web con `?vista` (`src/vista.js`).
+- `npm --prefix studio run demo`: el panel entero sin cuenta y sin tocar la web, para probar o enseñar.
 - `npm run panel`: abre el panel en local (antes, `npm install` dentro de `studio/`).
 - `npm --prefix studio run deploy`: publica los cambios hechos en el panel (`studio/`).
 - Al cambiar de dominio: `npx sanity cors add https://dominio --no-credentials` dentro de `studio/`, además de `.env`.

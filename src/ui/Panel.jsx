@@ -13,17 +13,24 @@ export function Aviso() {
   )
 }
 
+/** «Del 1 al 6 de enero», «Del 28 de diciembre al 3 de enero» o un solo día. */
+const rango = ({ desde, hasta }) => {
+  if (desde === hasta) return fecha(desde)
+  const mismoMes = desde.slice(0, 7) === hasta.slice(0, 7)
+  return `Del ${mismoMes ? Number(desde.slice(8)) : fecha(desde)} al ${fecha(hasta)}`
+}
+
 /** Festivos y vacaciones que vienen (o los de ahora), bajo la tabla del horario. */
 export function Cierres() {
   const proximos = panel.cierres.filter((c) => c.hasta >= hoy()).slice(0, 4)
   if (!proximos.length) return null
   return (
-    <div className="mt-6 rounded-lg border border-linea bg-carbon p-5">
+    <div id="cierres" className="mt-6 rounded-lg border border-linea bg-carbon p-5">
       <h3 className="font-semibold">Días que cerramos</h3>
       <ul className="mt-2 space-y-1 text-niebla">
         {proximos.map((c) => (
           <li key={c.desde + c.motivo}>
-            {c.desde === c.hasta ? fecha(c.desde) : `Del ${fecha(c.desde)} al ${fecha(c.hasta)}`}: {c.motivo}
+            {rango(c)}: {c.motivo}
           </li>
         ))}
       </ul>

@@ -6,6 +6,7 @@ import { Footer } from './sections/Footer'
 import { Opiniones, Taller, Visita } from './sections/Sections'
 import { CookieBanner } from './ui/Cookies'
 import { PhoneIcon } from './ui/icons'
+import { vista } from './vista'
 import { Aviso, EnVenta } from './ui/Panel'
 import { TourOverlay } from './ui/Tour'
 
@@ -86,7 +87,7 @@ function Header() {
 
 /** Fondo 3D fijo; deja de dibujar cuando el recorrido ha terminado. */
 function Stage({ reducedMotion }) {
-  const [webgl] = useState(supportsWebGL)
+  const [webgl] = useState(() => !vista && supportsWebGL())
   const [inside, setInside] = useState(true)
   // El 3D se carga en cuanto la página ha terminado de cargar (o antes, al primer gesto).
   // No hay foto de espera: la escena aparece con un fundido y la moto entra rodando.
@@ -141,7 +142,7 @@ export default function App() {
   const reducedMotion = useReducedMotion()
 
   useEffect(() => createTour(track.current, scenes.length), [])
-  useEffect(() => installStepper({ reduced: reducedMotion }), [reducedMotion])
+  useEffect(() => (vista ? undefined : installStepper({ reduced: reducedMotion })), [reducedMotion])
 
   return (
     <>

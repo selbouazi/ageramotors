@@ -45,7 +45,7 @@ const nueve = (t) => {
 export const hoy = (d = new Date()) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(d)
 
 /** Pone lo del panel en los datos de la web. Lo que venga vacío o mal escrito no pisa lo que había. */
-function aplica({ horario, aviso, opiniones, fotos, negocio, motos }) {
+export function aplica({ horario, aviso, opiniones, fotos, negocio, motos }) {
   if (horario) {
     for (const h of hours) {
       const d = horario[h.id]

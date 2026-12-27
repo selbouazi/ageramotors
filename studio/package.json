@@ -6,12 +6,14 @@
   "description": "Panel de Ageramotors (Sanity Studio): horario, avisos, motos en venta, opiniones, fotos y contacto.",
   "scripts": {
     "dev": "sanity dev",
+    "demo": "node demo/arranca.mjs",
     "build": "sanity build",
     "deploy": "sanity deploy",
     "validar": "sanity schema validate",
     "cargar": "sanity dataset import carga.ndjson production --missing"
   },
   "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
     "@sanity/icons": "^5.4.1",
     "@sanity/locale-es-es": "^1.2.41",
     "react": "^19.3.1",
