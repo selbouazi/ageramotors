@@ -61,6 +61,6 @@ export const legal = {
   titular: null, // nombre y apellidos o razón social
   nif: null, // NIF / CIF
   registro: null, // datos registrales, solo si es sociedad
-  hosting: null, // proveedor de alojamiento de la web
-  actualizado: '11 de diciembre de 2026',
+  hosting: 'Vercel Inc. (Estados Unidos)',
+  actualizado: '27 de diciembre de 2026',
 }

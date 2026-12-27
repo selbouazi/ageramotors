@@ -28,9 +28,10 @@ const FOCUS = {
  * Puntos sobre las piezas. Se anclan a la caja de una malla (conjunto + material);
  * `at` es el punto dentro de esa caja (0..1 por eje, en ejes del modelo).
  */
+// izq: en móvil la etiqueta se abre hacia la izquierda (para no pisar otra o salirse).
 const HOTSPOTS = [
   { scene: S.mantenimiento, group: 'motor', mat: 'Brass', label: 'Bujías', tip: 'Se miran y se cambian cuando toca.' },
-  { scene: S.mantenimiento, group: 'motor', mat: 'Engine_Gray_Rough', at: [0.5, 0.2, 0.5], label: 'Aceite y filtro', tip: 'Según los kilómetros y el tipo de moto.' },
+  { scene: S.mantenimiento, group: 'motor', mat: 'Engine_Gray_Rough', at: [0.5, 0.2, 0.5], label: 'Aceite y filtro', izq: true, tip: 'Según los kilómetros y el tipo de moto.' },
   { scene: S.mantenimiento, group: 'motor', mat: 'Coolant_Bottle', label: 'Refrigerante', tip: 'Nivel y estado del líquido.' },
   { scene: S.neumaticos, group: 'ruedaTrasera', mat: 'Tires', at: [1, 0.92, 0.5], label: 'Neumático', tip: 'Desgaste, presión y fecha de fabricación.' },
   { scene: S.neumaticos, group: 'ruedaTrasera', mat: 'Wheels', at: [1, 0.5, 0.5], label: 'Llanta', tip: 'Montaje y equilibrado.' },
@@ -38,7 +39,7 @@ const HOTSPOTS = [
   { scene: S.frenos, group: 'direccion', mat: 'Brake_Pads', at: [1, 0.5, 0.5], label: 'Pinza y pastillas', tip: 'Pastillas con material y pinza que no agarrota.' },
   { scene: S.frenos, group: 'chasis', mat: 'Brake_Fluid', label: 'Líquido', tip: 'Se cambia aunque el nivel esté bien.' },
   { scene: S.transmision, group: 'basculante', mat: 'Chain_Outer_Plates', at: [0, 0.5, 0.35], label: 'Cadena', tip: 'Tensión, engrase y estiramiento.' },
-  { scene: S.transmision, group: 'ruedaTrasera', mat: 'Black_Dull_Metal', at: [0, 0.85, 0.5], label: 'Corona', tip: 'Se cambia junto con piñón y cadena.' },
+  { scene: S.transmision, group: 'ruedaTrasera', mat: 'Black_Dull_Metal', at: [0, 0.85, 0.5], label: 'Corona', izq: true, tip: 'Se cambia junto con piñón y cadena.' },
   { scene: S.electricidad, group: 'direccion', mat: 'SMD_LED', at: [0.5, 0.5, 0], label: 'Faro', tip: 'Luces, intermitentes y reglaje.' },
   { scene: S.electricidad, group: 'motor', mat: 'Electrical', label: 'Instalación', tip: 'Batería, carga y cableado, medidos con polímetro.' },
 ]
@@ -303,8 +304,8 @@ export function Moto({ reducedMotion }) {
               onClick={(e) => e.currentTarget.classList.toggle('abierta')}
             >
               <span className="absolute -top-1.5 -left-1.5 block size-3 rounded-full border border-white/80 bg-agera shadow-[0_0_0_4px_rgb(225_37_27/0.25)]" />
-              <span className="absolute bottom-0 left-0 block h-10 w-px origin-bottom rotate-[35deg] bg-white/50" />
-              <span className="absolute bottom-9 left-5 block w-max max-w-52 cursor-default rounded-md bg-noche/80 px-2.5 py-1.5 text-xs font-semibold text-hueso backdrop-blur-sm">
+              <span className={`absolute bottom-0 left-0 block h-10 w-px origin-bottom rotate-[35deg] bg-white/50 ${h.izq ? 'max-md:-rotate-[35deg]' : ''}`} />
+              <span className={`absolute bottom-9 left-5 block w-max max-w-52 cursor-default rounded-md bg-noche/80 px-2.5 py-1.5 text-xs font-semibold text-hueso backdrop-blur-sm ${h.izq ? 'max-md:right-5 max-md:left-auto' : ''}`}>
                 {h.label}
                 <span className="pieza-tip hidden pt-0.5 font-normal text-niebla group-hover:block">{h.tip}</span>
               </span>

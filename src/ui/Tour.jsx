@@ -50,12 +50,12 @@ function Intro() {
   const status = useOpenStatus()
   return (
     <div className="pointer-events-auto max-w-xl">
-      <h1 className="titular text-[clamp(2.9rem,7vw,6.4rem)] text-hueso">Taller de motos en El&nbsp;Vendrell</h1>
-      <p className="mt-6 max-w-md text-lg leading-relaxed text-niebla">
+      <h1 className="titular text-[clamp(2.5rem,7vw,6.4rem)] text-hueso">Taller de motos en El&nbsp;Vendrell</h1>
+      <p className="mt-4 max-w-md leading-relaxed text-niebla md:mt-6 md:text-lg">
         Reparación, venta y accesorios en el Carrer de l'Anoia. Llama o escribe y te damos día y hora.
       </p>
-      <CallButtons className="mt-8" />
-      <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-1 border-t border-white/10 pt-3 text-sm">
+      <CallButtons className="mt-5 md:mt-8" />
+      <div className="mt-5 flex flex-wrap items-center gap-x-8 gap-y-1 border-t border-white/10 pt-3 text-sm md:mt-10">
         <p className="flex items-center gap-2 text-hueso/85">
           <span className={`size-2 rounded-full ${status.open ? 'bg-emerald-400' : 'bg-agera'}`} aria-hidden="true" />
           {status.label}

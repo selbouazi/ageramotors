@@ -100,7 +100,8 @@ function CameraRig({ reducedMotion, lights }) {
     // El texto va a la izquierda (escritorio) o abajo (móvil): la moto se aparta.
     const w = size.width
     const h = size.height
-    if (portrait) cam.setViewOffset(w, h, 0, h * 0.16, w, h)
+    // En la portada del móvil sube un poco más, para que el título no la tape.
+    if (portrait) cam.setViewOffset(w, h, 0, h * (0.16 + 0.11 * level(0, p, scenes.length)), w, h)
     else cam.setViewOffset(w, h, -w * 0.17, 0, w, h)
     cam.updateProjectionMatrix()
 
