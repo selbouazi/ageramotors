@@ -2,7 +2,7 @@
 
 Web del taller Ageramotors Mecànica Motos (Carrer de l'Anoia, 50, El Vendrell).
 
-Portada con un recorrido 3D por una moto: cada gesto de scroll lleva a un servicio (mantenimiento, neumáticos, frenos, transmisión, electricidad, diagnosis y cita) y la moto resalta las piezas de ese servicio. Después vienen el taller, un configurador de color, las opiniones, el horario y el contacto.
+Portada con un recorrido 3D por una moto: cada gesto de scroll lleva a un servicio (mantenimiento, neumáticos, frenos, transmisión, electricidad, diagnosis y cita) y la moto resalta las piezas de ese servicio. Después vienen el taller, las opiniones, el horario y el contacto.
 
 ## Tecnología
 
@@ -17,6 +17,10 @@ npm install
 npm run dev      # desarrollo
 npm run build    # producción en dist/
 ```
+
+## Propuesta o web oficial
+
+Con `VITE_PROPUESTA=si` en `.env`, la web pide a Google que no la muestre, el pie avisa de que es una propuesta y el aviso legal dice que falta el permiso de las fotos. Cuando el taller la acepte y dé ese permiso, se pone `no`. Si hay dominio propio y sigue en `si`, no compila.
 
 ## Datos legales
 

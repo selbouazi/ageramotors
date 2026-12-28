@@ -2,6 +2,7 @@ import { consent } from '../consent'
 import { business, hours, legal } from '../data'
 import { MailIcon, PhoneIcon, PinIcon, WhatsAppIcon } from '../ui/icons'
 
+const PROPUESTA = import.meta.env.VITE_PROPUESTA === 'si'
 const SERVICIOS = ['Mantenimiento y puesta a punto', 'Cambio de neumáticos', 'Frenos', 'Transmisión y embrague', 'Electricidad y arranque', 'Diagnosis y presupuesto']
 const ENLACES = [
   ['El taller', '/#taller'],
@@ -130,6 +131,11 @@ export function Footer() {
 
         <div className="mt-14 flex flex-col gap-6 border-t border-linea pt-8 text-xs leading-relaxed lg:flex-row lg:items-start lg:justify-between">
           <div className="space-y-3">
+            {PROPUESTA && (
+              <p className="max-w-md text-sm font-semibold text-hueso">
+                Propuesta de diseño. Todavía no es la web oficial de {business.name}.
+              </p>
+            )}
             <p>
               © {year} {business.name}
               {legal.titular ? ` · ${legal.titular}` : ''}

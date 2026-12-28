@@ -25,14 +25,19 @@ function datosTaller() {
   }
 }
 
-/** Genera robots.txt y sitemap.xml con la dirección de .env. */
-function buscadores(site) {
+/**
+ * Genera robots.txt y sitemap.xml con la dirección de .env. Mientras sea una propuesta, pide a los buscadores
+ * que no la muestren: con la etiqueta noindex y sin cerrarles el paso, porque si no entran no la ven.
+ */
+function buscadores(site, propuesta) {
   const urls = ['/', '/aviso-legal.html', '/privacidad.html', '/cookies.html']
   return {
     name: 'buscadores',
     apply: 'build',
+    transformIndexHtml: () => (propuesta ? [{ tag: 'meta', attrs: { name: 'robots', content: 'noindex' }, injectTo: 'head-prepend' }] : []),
     generateBundle() {
-      this.emitFile({ type: 'asset', fileName: 'robots.txt', source: `User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap.xml\n` })
+      this.emitFile({ type: 'asset', fileName: 'robots.txt', source: `User-agent: *\nAllow: /\n${propuesta ? '' : `\nSitemap: ${site}/sitemap.xml\n`}` })
+      if (propuesta) return
       this.emitFile({
         type: 'asset',
         fileName: 'sitemap.xml',
@@ -42,8 +47,14 @@ function buscadores(site) {
   }
 }
 
-export default defineConfig(({ mode }) => ({
-  plugins: [react(), tailwindcss(), datosTaller(), buscadores(loadEnv(mode, process.cwd()).VITE_SITE_URL)],
+export default defineConfig(({ mode }) => {
+  const { VITE_SITE_URL: site, VITE_PROPUESTA: estado } = loadEnv(mode, process.cwd())
+  if (!['si', 'no'].includes(estado)) throw new Error('Falta VITE_PROPUESTA en .env: «si» o «no».')
+  const propuesta = estado === 'si'
+  if (propuesta && !new URL(site).hostname.endsWith('.vercel.app'))
+    throw new Error('La web ya tiene dominio propio pero sigue marcada como propuesta: pon VITE_PROPUESTA=no en .env o Google no la mostrará.')
+  return {
+  plugins: [react(), tailwindcss(), datosTaller(), buscadores(site, propuesta)],
   build: {
     rollupOptions: {
       // Portada + páginas legales (sin 3D)
@@ -55,4 +66,5 @@ export default defineConfig(({ mode }) => ({
       },
     },
   },
-}))
+  }
+})

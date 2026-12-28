@@ -18,7 +18,7 @@ export const business = {
 
 // Datos legales del titular (LSSI-CE, art. 10): se rellenan en el panel, en «Teléfonos y datos legales».
 // Mientras falten, las páginas legales muestran «pendiente» en su lugar.
-export const legal = { titular: null, nif: null, registro: null, hosting: 'Vercel Inc. (Estados Unidos)', actualizado: '27 de diciembre de 2026' }
+export const legal = { titular: null, nif: null, registro: null, hosting: 'Vercel Inc. (Estados Unidos)', actualizado: '28 de diciembre de 2026' }
 
 export const hours = [
   { day: 'Lunes', id: 'lunes', idx: 1 },

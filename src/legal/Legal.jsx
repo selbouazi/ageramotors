@@ -2,6 +2,8 @@ import { business, legal } from '../data'
 import { Footer } from '../sections/Footer'
 import { CookieBanner } from '../ui/Cookies'
 
+const PROPUESTA = import.meta.env.VITE_PROPUESTA === 'si'
+
 /** Dato legal pendiente de confirmar con el cliente: se ve marcado, nunca inventado. */
 function Dato({ value, label }) {
   if (value) return <>{value}</>
@@ -15,6 +17,12 @@ const domicilio = `${business.address}, ${business.city}`
 function AvisoLegal() {
   return (
     <>
+      {PROPUESTA && (
+        <p>
+          <strong>Esta web es una propuesta de diseño.</strong> Todavía no es la web oficial de {business.name}: el taller no la ha encargado ni
+          aprobado, y los datos que siguen son los que tendría si la acepta.
+        </p>
+      )}
       <h2>Datos del titular</h2>
       <p>
         En cumplimiento del artículo 10 de la Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico (LSSI-CE),
@@ -49,8 +57,10 @@ function AvisoLegal() {
       </p>
       <h2>Propiedad intelectual</h2>
       <p>
-        Los textos, fotografías, logotipos y diseño de esta web pertenecen a su titular o se usan con permiso, y no pueden reproducirse sin
-        autorización. El modelo 3D de la moto es «Three Cylinder Naked Street Bike», de Jamie Hamel-Smith, publicado en Sketchfab con
+        {PROPUESTA
+          ? `Las fotografías del taller vienen de su ficha de Google y el logotipo es de ${business.name}. Se usan solo para enseñar esta propuesta y falta el permiso de sus dueños: si alguno lo pide, se retiran. No pueden reproducirse sin su autorización.`
+          : 'Los textos, fotografías, logotipos y diseño de esta web pertenecen a su titular o se usan con permiso, y no pueden reproducirse sin autorización.'}{' '}
+        El modelo 3D de la moto es «Three Cylinder Naked Street Bike», de Jamie Hamel-Smith, publicado en Sketchfab con
         licencia Creative Commons Reconocimiento 4.0 (CC BY 4.0) y adaptado para esta web. Las reseñas citadas son extractos de opiniones
         públicas de Google.
       </p>
