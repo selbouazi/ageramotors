@@ -22,6 +22,8 @@ npm run build    # producción en dist/
 
 Con `VITE_PROPUESTA=si` en `.env`, la web pide a Google que no la muestre, el pie avisa de que es una propuesta y el aviso legal dice que falta el permiso de las fotos. Cuando el taller la acepte y dé ese permiso, se pone `no`. Si hay dominio propio y sigue en `si`, no compila.
 
+Mientras es propuesta se publican además `/propuesta` (presentación y guía del gestor) y `/gestor` (el panel sin cuenta: cada visitante trabaja sobre una copia guardada solo en su navegador, sin tocar Sanity). Están en `src/propuesta/`.
+
 ## Datos legales
 
 Los datos del titular (nombre, NIF, alojamiento) se rellenan en `src/data.js`, en el bloque `legal`. Mientras falten, las páginas legales los muestran como «pendiente».

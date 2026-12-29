@@ -41,7 +41,9 @@ function Inicio({ d, ve }: { d: Datos; ve: (p: string) => void }) {
   )
 }
 
-export function Panel({ cliente, pie }: { cliente: SanityClient; pie?: ReactNode }) {
+/** `nota` y `publicado` son del gestor de prueba de la propuesta (src/propuesta): un aviso al entrar y qué decir al publicar. */
+type Props = { cliente: SanityClient; pie?: ReactNode; nota?: ReactNode; publicado?: { texto: string; web: string } }
+export function Panel({ cliente, pie, nota, publicado = { texto: 'Publicado. En un minuto lo ve todo el mundo.', web: WEB } }: Props) {
   const [base, setBase] = useState<Datos | null>(null), [d, setD] = useState<Datos | null>(null), [mal, setMal] = useState(false)
   const [pant, setPant] = useState('inicio'), [moto, setMoto] = useState<string | null>(null)
   const [fase, setFase] = useState<'' | 'publica' | 'bien' | 'error'>(''), [falla, setFalla] = useState<ReturnType<typeof fallos>[0] | null>(null)
@@ -81,7 +83,7 @@ export function Panel({ cliente, pie }: { cliente: SanityClient; pie?: ReactNode
               <button type="button" className="bt pa-ver" onClick={() => setVer(true)}><Icono n="ojo" />Ver mi web</button>
             </div>
             <div style={{ paddingTop: 20 }}>
-              {pant === 'inicio' && <><Inicio d={d} ve={ve} />{pie}</>}
+              {pant === 'inicio' && <>{nota}<Inicio d={d} ve={ve} />{pie}</>}
               {pant === 'horario' && <Horario {...p} />}
               {pant === 'cierres' && <Cierres {...p} />}
               {pant === 'aviso' && <Aviso {...p} />}
@@ -93,7 +95,7 @@ export function Panel({ cliente, pie }: { cliente: SanityClient; pie?: ReactNode
           </main>
         </div>
         {fase === 'bien' && !cambios ? (
-          <div className="pa-barra bien" role="status"><p>Publicado. En un minuto lo ve todo el mundo.</p><a className="bt" href={WEB} target="_blank" rel="noreferrer">Abrir mi web</a></div>
+          <div className="pa-barra bien" role="status"><p>{publicado.texto}</p><a className="bt" href={publicado.web} target="_blank" rel="noreferrer">Abrir mi web</a></div>
         ) : cambios && (
           <div className={`pa-barra ${falla || fase === 'error' ? 'mal' : ''}`} role={falla || fase === 'error' ? 'alert' : 'status'}>
             <p>{falla ? falla.que : fase === 'error' ? 'No se ha podido publicar. Mira si tienes internet y prueba otra vez. No has perdido nada.' : 'Tienes cambios sin publicar'}</p>

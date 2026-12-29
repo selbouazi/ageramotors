@@ -6,8 +6,9 @@ import { Footer } from './sections/Footer'
 import { Opiniones, Taller, Visita } from './sections/Sections'
 import { CookieBanner } from './ui/Cookies'
 import { PhoneIcon } from './ui/icons'
-import { vista } from './vista'
+import { prueba, vista } from './vista'
 import { Aviso, EnVenta } from './ui/Panel'
+import { Prueba } from './ui/Prueba'
 import { TourOverlay } from './ui/Tour'
 
 const Experience = lazy(() => import('./three/Experience'))
@@ -163,6 +164,7 @@ export default function App() {
         <Footer />
       </div>
       <CookieBanner />
+      {prueba && <Prueba />}
     </>
   )
 }

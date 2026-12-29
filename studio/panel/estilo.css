@@ -1,7 +1,7 @@
 /* Los mismos tokens que la web (src/index.css). */
 .pa { --noche: #0e0f11; --carbon: #16171a; --grafito: #24262b; --linea: #2e3036; --niebla: #a9aeb6; --hueso: #f2f1ee; --agera: #e1251b; --oscuro: #b81d15; --verde: #34d399;
   position: fixed; inset: 0; z-index: 10; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr); background: var(--noche); color: var(--hueso); color-scheme: dark;
-  font: 400 17px/1.5 'Archivo Panel', system-ui, sans-serif; font-stretch: 100%; -webkit-font-smoothing: antialiased; }
+  font: 400 17px/1.5 'Archivo Panel', system-ui, sans-serif; font-stretch: normal; -webkit-font-smoothing: antialiased; }
 .pa *, .pa *::before, .pa *::after { box-sizing: border-box; }
 .pa :where(h1, h2, h3, p, ul, ol, figure, fieldset, legend) { margin: 0; padding: 0; border: 0; }
 .pa ul { list-style: none; }
@@ -18,6 +18,8 @@
 .pa h2 { font-size: 1.35rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; }
 .pa .guia { color: var(--niebla); margin-top: 12px; max-width: 56ch; }
 .pa .bloque { margin-top: 32px; }
+
+.pa .prueba { margin-bottom: 28px; padding: 14px 18px; border-radius: 10px; background: var(--hueso); color: var(--noche); }
 
 /* Botones, como los de la web */
 .pa .bt { white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 24px; border-radius: 99px; font-weight: 650; border: 1px solid rgb(255 255 255 / .28); transition: background-color .15s, border-color .15s; text-decoration: none; color: inherit; }

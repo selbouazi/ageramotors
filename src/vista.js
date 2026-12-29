@@ -3,7 +3,10 @@ import { aplica } from './data'
 /** Vista previa del panel: la web dentro de un marco (?vista), sin 3D ni enlaces, con lo que aún no se ha publicado. */
 export const vista = window.parent !== window && new URLSearchParams(window.location.search).has('vista')
 
-const PANEL = ['https://ageramotors.sanity.studio', 'http://localhost:3335', 'http://localhost:3337']
+/** La web con lo publicado en el gestor de prueba (?prueba). */
+export const prueba = !vista && import.meta.env.VITE_PROPUESTA === 'si' && new URLSearchParams(window.location.search).has('prueba')
+
+const PANEL = [window.location.origin, 'https://ageramotors.sanity.studio', 'http://localhost:3335', 'http://localhost:3337']
 
 export function escuchaPanel(pinta) {
   document.documentElement.style.scrollBehavior = 'auto'

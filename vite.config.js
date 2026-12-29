@@ -54,6 +54,9 @@ export default defineConfig(({ mode }) => {
   if (propuesta && !new URL(site).hostname.endsWith('.vercel.app'))
     throw new Error('La web ya tiene dominio propio pero sigue marcada como propuesta: pon VITE_PROPUESTA=no en .env o Google no la mostrará.')
   return {
+  // El gestor de prueba usa el panel de studio/, que en local tiene sus propias dependencias: que no haya dos React.
+  resolve: { dedupe: ['react', 'react-dom', '@fontsource-variable/archivo'] },
+  define: { 'process.env.SANITY_STUDIO_WEB': 'window.location.origin' },
   plugins: [react(), tailwindcss(), datosTaller(), buscadores(site, propuesta)],
   build: {
     rollupOptions: {
@@ -63,6 +66,8 @@ export default defineConfig(({ mode }) => {
         'aviso-legal': 'aviso-legal.html',
         privacidad: 'privacidad.html',
         cookies: 'cookies.html',
+        // Solo mientras se le enseña al cliente.
+        ...(propuesta && { propuesta: 'propuesta.html', gestor: 'gestor.html' }),
       },
     },
   },
